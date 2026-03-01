@@ -1,0 +1,20 @@
+TEVEL Agents is a knowledge system for offline research conducted at Tel Aviv University Laboratory.
+It analyzes microbiome aging studies to detect correlations between gut bacteria and aging biomarkers.
+
+Study 1 — Smith et al. (2023):
+The study followed 120 participants aged 60-85 over 24 months.
+Results showed that Akkermansia muciniphila abundance decreased by 42% in participants with elevated CRP levels (p<0.001).
+Faecalibacterium prausnitzii was negatively correlated with IL-6 concentrations (r=-0.61, p<0.01).
+Participants with Firmicutes/Bacteroidetes ratio >3.2 showed accelerated telomere shortening (HR 1.8, 95% CI 1.2-2.7).
+
+Study 2 — Chen et al. (2024):
+Metagenomic sequencing of 200 centenarians revealed elevated Bifidobacterium longum (mean 8.2% relative abundance vs 2.1% in controls).
+Short-chain fatty acid production, particularly butyrate, was 3.4-fold higher in centenarians.
+The SCFA-producing pathway was mediated by butyryl-CoA:acetate CoA-transferase (BCoAT) gene abundance.
+
+Study 3 — Patel et al. (2022):
+Probiotic intervention with L. rhamnosus GG (10^9 CFU/day, 12 weeks) reduced serum TNF-alpha by 28% in elderly patients.
+No significant change was observed in Bifidobacterium counts during the intervention period.
+Adverse events were mild and transient (bloating in 12% of participants).
+
+Contradiction note: Smith et al. observed no effect of L. rhamnosus on inflammatory markers, while Patel et al. reported a 28% reduction in TNF-alpha. The discrepancy may be due to differences in participant age range and dosing protocol.

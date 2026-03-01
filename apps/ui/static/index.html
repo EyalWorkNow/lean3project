@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEVEL Agents</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text2: #8b949e;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --red: #f85149;
+            --yellow: #d29922;
+            --purple: #bc8cff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #1565c0 100%);
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #90caf9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            margin-left: auto;
+            display: flex;
+            gap: 16px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 6px var(--green);
+            margin-right: 6px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: rgba(88, 166, 255, 0.05);
+        }
+
+        .upload-zone .icon {
+            font-size: 2rem;
+        }
+
+        .upload-zone p {
+            font-size: 0.8rem;
+            color: var(--text2);
+            margin-top: 8px;
+        }
+
+        input[type=file] {
+            display: none;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #79c0ff;
+        }
+
+        .btn-secondary {
+            background: var(--surface2);
+            color: var(--text);
+            margin-top: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .doc-item {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+        }
+
+        .doc-item .doc-id {
+            color: var(--accent);
+            font-mono: true;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+
+        .doc-item .doc-ref {
+            color: var(--text2);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 260px;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .query-area {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .query-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .query-input {
+            flex: 1;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .query-input:focus {
+            border-color: var(--accent);
+        }
+
+        .ask-btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .ask-btn:hover {
+            background: #79c0ff;
+        }
+
+        .ask-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .answer-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .answer-card h3 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        .answer-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text);
+        }
+
+        .insufficient {
+            background: rgba(248, 81, 73, 0.1);
+            border-color: var(--red);
+        }
+
+        .insufficient h3 {
+            color: var(--red);
+        }
+
+        .qa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .qa-pass {
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--green);
+        }
+
+        .qa-fail {
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--red);
+        }
+
+        .citation {
+            background: var(--surface2);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+        }
+
+        .citation .meta {
+            color: var(--text2);
+            font-size: 0.68rem;
+            margin-bottom: 4px;
+            font-family: monospace;
+        }
+
+        .citation .snippet {
+            color: var(--text);
+            font-style: italic;
+        }
+
+        .spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--text2);
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        .placeholder {
+            text-align: center;
+            padding: 60px;
+            color: var(--text2);
+        }
+
+        .placeholder .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .placeholder p {
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: none;
+            max-width: 340px;
+        }
+
+        .toast.success {
+            background: rgba(63, 185, 80, 0.9);
+            color: #000;
+            display: block;
+        }
+
+        .toast.error {
+            background: rgba(248, 81, 73, 0.9);
+            color: #fff;
+            display: block;
+        }
+
+        .toast.info {
+            background: rgba(88, 166, 255, 0.9);
+            color: #000;
+            display: block;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .5
+            }
+        }
+
+        .loading {
+            animation: pulse 1.2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">⚡ TEVEL</div>
+        <div class="badge">10 Agents · Offline-First</div>
+        <div class="status-bar" id="statusBar">
+            <span><span class="status-dot"></span>Loading...</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="section-title">System Stats</div>
+            <div class="stat-row">
+                <div class="stat">
+                    <div class="stat-value" id="statDocs">–</div>
+                    <div class="stat-label">Documents</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="statEntities">–</div>
+                    <div class="stat-label">Entities</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="statClaims">–</div>
+                    <div class="stat-label">Claims</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="statVectors">–</div>
+                    <div class="stat-label">Vectors</div>
+                </div>
+            </div>
+
+            <div class="section-title">Ingest Document</div>
+            <label for="fileInput">
+                <div class="upload-zone" id="dropZone">
+                    <div class="icon">📄</div>
+                    <p>Click or drop a .txt or .pdf file</p>
+                </div>
+            </label>
+            <input type="file" id="fileInput" accept=".txt,.pdf">
+            <button class="btn btn-primary" id="ingestBtn" style="margin-top:10px" disabled>Ingest File</button>
+            <div id="ingestStatus" style="font-size:0.75rem;color:var(--text2);margin-top:6px;min-height:18px"></div>
+
+            <div class="section-title">Corpus</div>
+            <div class="doc-list" id="docList">
+                <div style="font-size:0.78rem;color:var(--text2)">No documents indexed yet.</div>
+            </div>
+        </div>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+            <div class="query-area">
+                <div class="query-row">
+                    <input class="query-input" id="queryInput" type="text"
+                        placeholder="Ask a question about your documents…" autocomplete="off">
+                    <button class="ask-btn" id="askBtn">Ask ↗</button>
+                </div>
+            </div>
+
+            <div class="result-panel" id="resultPanel">
+                <div class="placeholder">
+                    <div class="icon">🧠</div>
+                    <p>Ingest documents, then ask a question to get a grounded answer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const API = '';
+
+        function toast(msg, type = 'info') {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.className = `toast ${type}`;
+            setTimeout(() => el.style.display = 'none', 3500);
+        }
+
+        async function loadStatus() {
+            try {
+                const r = await fetch(`${API}/api/status/`);
+                if (!r.ok) return;
+                const d = await r.json();
+                document.getElementById('statDocs').textContent = d.document_count;
+                document.getElementById('statEntities').textContent = d.entity_count;
+                document.getElementById('statClaims').textContent = d.claim_count;
+                document.getElementById('statVectors').textContent = d.vector_store_count;
+                document.getElementById('statusBar').innerHTML =
+                    `<span><span class="status-dot"></span>${d.llm_provider}</span>`;
+            } catch (e) {
+                document.getElementById('statusBar').innerHTML = '<span style="color:var(--red)">⚠ API offline</span>';
+            }
+        }
+
+        async function loadDocs() {
+            try {
+                const r = await fetch(`${API}/api/status/documents`);
+                if (!r.ok) return;
+                const docs = await r.json();
+                const el = document.getElementById('docList');
+                if (!docs.length) {
+                    el.innerHTML = '<div style="font-size:0.78rem;color:var(--text2)">No documents indexed yet.</div>';
+                    return;
+                }
+                el.innerHTML = docs.map(d => `
+      <div class="doc-item">
+        <div class="doc-id">${d.doc_id.slice(0, 8)}…</div>
+        <div class="doc-ref">${d.source_ref}</div>
+        <div style="font-size:0.68rem;color:var(--text2);margin-top:2px">${d.source_type} · ${d.created_at.slice(0, 10)}</div>
+      </div>`).join('');
+            } catch (e) { }
+        }
+
+        // File ingest
+        const fileInput = document.getElementById('fileInput');
+        const ingestBtn = document.getElementById('ingestBtn');
+        const ingestStatus = document.getElementById('ingestStatus');
+
+        fileInput.addEventListener('change', () => {
+            ingestBtn.disabled = !fileInput.files.length;
+            if (fileInput.files.length) {
+                ingestStatus.textContent = `Selected: ${fileInput.files[0].name}`;
+            }
+        });
+
+        ingestBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+            ingestBtn.disabled = true;
+            ingestStatus.textContent = '⏳ Ingesting… (this may take a minute)';
+            ingestStatus.classList.add('loading');
+
+            const form = new FormData();
+            form.append('file', file);
+            try {
+                const r = await fetch(`${API}/api/ingest/file`, { method: 'POST', body: form });
+                const d = await r.json();
+                if (r.ok) {
+                    toast(`✅ Ingested: ${d.doc_id?.slice(0, 8)}…`, 'success');
+                    ingestStatus.textContent = `✅ doc_id=${d.doc_id?.slice(0, 8)} status=${d.status}`;
+                } else {
+                    toast(`❌ ${d.detail || 'Ingestion failed'}`, 'error');
+                    ingestStatus.textContent = `❌ ${d.detail || 'Error'}`;
+                }
+            } catch (e) {
+                toast('❌ Network error', 'error');
+                ingestStatus.textContent = '❌ Network error';
+            } finally {
+                ingestStatus.classList.remove('loading');
+                ingestBtn.disabled = false;
+                loadStatus(); loadDocs();
+            }
+        });
+
+        // Query
+        const queryInput = document.getElementById('queryInput');
+        const askBtn = document.getElementById('askBtn');
+        const resultPanel = document.getElementById('resultPanel');
+
+        async function runQuery() {
+            const q = queryInput.value.trim();
+            if (!q) return;
+            askBtn.disabled = true;
+            resultPanel.innerHTML = '<div class="spinner active">🔍 Retrieving and synthesizing…</div>';
+
+            try {
+                const r = await fetch(`${API}/api/query/ask`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: q })
+                });
+                const d = await r.json();
+                renderAnswer(d, q);
+            } catch (e) {
+                resultPanel.innerHTML = `<div class="answer-card insufficient"><h3>Error</h3><div class="answer-text">${e}</div></div>`;
+            } finally {
+                askBtn.disabled = false;
+            }
+        }
+
+        function renderAnswer(d, q) {
+            const qaClass = d.verifier_passed ? 'qa-pass' : 'qa-fail';
+            const qaText = d.verifier_passed ? '✅ QA Passed' : '❌ QA Failed';
+
+            let html = `<div class="answer-card ${d.insufficient_data ? 'insufficient' : ''}">`;
+            html += `<h3>${d.insufficient_data ? '🛑 Insufficient Data' : '📝 Answer'}</h3>`;
+
+            if (d.insufficient_data) {
+                html += `<div class="answer-text"><strong>${d.insufficient_reason || 'Not enough evidence to answer.'}</strong></div>`;
+            } else {
+                html += `<div class="answer-text">${d.answer}</div>`;
+                if (d.uncertainty) {
+                    html += `<div style="margin-top:12px;font-size:0.78rem;color:var(--yellow)">⚠️ Uncertainty: ${d.uncertainty}</div>`;
+                }
+            }
+            html += `<div style="margin-top:12px"><span class="qa-badge ${qaClass}">${qaText}</span></div>`;
+            if (d.verifier_notes?.length) {
+                html += `<ul style="margin-top:8px;font-size:0.72rem;color:var(--text2)">`;
+                d.verifier_notes.forEach(n => html += `<li>• ${n}</li>`);
+                html += '</ul>';
+            }
+            html += '</div>';
+
+            if (d.citations?.length) {
+                html += '<div class="answer-card"><h3>📎 Citations</h3>';
+                d.citations.forEach(c => {
+                    html += `<div class="citation">
+        <div class="meta">doc:${(c.doc_id || '').slice(0, 8)}… chunk:${(c.chunk_id || '').slice(0, 8)}…</div>
+        <div class="snippet">"${c.snippet}"</div>
+      </div>`;
+                });
+                html += '</div>';
+            }
+
+            resultPanel.innerHTML = html;
+        }
+
+        askBtn.addEventListener('click', runQuery);
+        queryInput.addEventListener('keydown', e => { if (e.key === 'Enter') runQuery(); });
+
+        // Init
+        loadStatus();
+        loadDocs();
+        setInterval(() => { loadStatus(); loadDocs(); }, 10000);
+    </script>
+</body>
+
+</html>
